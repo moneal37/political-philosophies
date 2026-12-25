@@ -1,0 +1,458 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Political philosophies — 3D exploratory map</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f7f9fc;color:#1c3449;margin:0}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1320px;margin:auto;padding:24px}.intro{margin-bottom:13px}.intro h1{font-size:26px;margin:0 0 7px;line-height:1.3}.intro p{font-size:14px;color:#54697d;margin:0;line-height:1.5;max-width:1040px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:11px 0}.toolbar button,.fold-toggle,.action{border:1px solid #c7d6e4;background:#fff;color:#31516e;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:650}.toolbar button:hover,.action:hover{background:#eaf3fa}.toolbar button:focus-visible,button:focus-visible{outline:2px solid #3877b3;outline-offset:2px}.group-bar{background:white;border:1px solid #dce6ee;border-radius:12px;padding:12px;margin:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.075em;color:#728292;font-weight:800}.group-buttons{display:flex;flex-wrap:wrap;gap:6px}.group-chip{background:#f4f8fb;border:1px solid #cbdbe8;border-radius:999px;padding:7px 10px;display:inline-flex;align-items:center;gap:7px;color:#31516e;font-size:11.5px;font-weight:680}.group-chip.off{opacity:.48;text-decoration:line-through}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #ffffff,0 0 0 2px #b5c5d3}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:14px}.plot{background:white;min-width:0;border:1px solid #dce6ee;border-radius:14px;padding:6px;box-shadow:0 4px 16px #16364e11}.sidebar{background:white;border:1px solid #dce6ee;border-radius:14px;box-shadow:0 4px 16px #16364e11;display:flex;flex-direction:column;max-height:710px;overflow:hidden}.sidebar-head{padding:16px 15px 8px}.sidebar-head h2{margin:0;font-size:17px}.sidebar-head p{margin:5px 0 0;color:#708294;font-size:12px}.search{margin:8px 14px 10px;border:1px solid #cbd6e0;border-radius:8px;padding:9px;font-size:13px}.legend-scroll{min-height:155px;overflow:auto;flex:1;padding:0 9px 9px 14px}.group-head{position:sticky;top:0;z-index:1;width:100%;text-align:left;background:#eff4f8;color:#405d78;border:0;border-radius:6px;padding:9px;margin:7px 0 3px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:4px}.group-head.off{opacity:.5}.group-head:hover{background:#e3edf7}.legend-item{background:transparent;border:1px solid transparent;border-radius:7px;display:flex;align-items:center;gap:9px;width:100%;padding:7px 6px;text-align:left;color:#28425a;font-size:12px;font-weight:550}.legend-item:hover,.legend-item.hovered{background:#ecf4fd;border-color:#a8c9e7}.legend-item.pinned{background:#e5f0fc;border-color:#75a4d3}.legend-item.off{opacity:.42}.legend-item[hidden],.group-head[hidden]{display:none}.glyph{background:var(--c);width:12px;height:12px;flex-shrink:0;border:1px solid #fff;box-shadow:0 0 0 1px #879ab0}.glyph.circle{border-radius:50%}.glyph.diamond{transform:rotate(45deg);width:10px;height:10px;margin:0 1px}.glyph.square{border-radius:2px}.item-end{margin-left:auto;color:#3a75ab;visibility:hidden}.pinned .item-end{visibility:visible}.secondary .item-end{visibility:visible}.details{max-height:350px;overflow-y:auto;flex-shrink:0;background:#f2f7fc;border-top:1px solid #dce6ee;padding:13px 15px;min-height:108px}.details h3{margin:6px 0;font-size:15px}.details summary{cursor:pointer;font-size:12px;font-weight:650;color:#356c91;margin:8px 0 5px}.details details{margin:8px 0 0}.details .compare-results{font-size:12px;line-height:1.5;color:#445f73;margin-top:9px;border-top:1px solid #d4e3ed;padding-top:9px}.details .secondary-pin{background:#e9f4ec;border-color:#6e9f84}.legend-item.secondary{background:#e8f5eb;border-color:#71a88a}.legend-item.secondary .item-end{visibility:visible;color:#47875e}.details p{margin:6px 0;color:#506579;font-size:12px;line-height:1.5}.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.detail-head button{border:1px solid #b9cee0;border-radius:6px;background:white;color:#3b6485;font-size:11px;padding:3px 8px}.detail-head button:disabled{opacity:.35}.regions{margin:13px 0;background:#fff;border:1px solid #dae5ed;border-radius:13px;padding:13px 15px}.region-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.region-title h2{margin:0;font-size:15px}.region-title span{color:#728395;font-size:11px}.region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px;margin-top:11px}.region-label{display:flex;align-items:start;gap:8px;line-height:1.3;font-size:12px;color:#344d62;cursor:pointer;padding:7px 6px;border:1px solid #e5eaf0;border-radius:8px}.region-label:hover{background:#f6f9fc}.region-label input{margin:2px 0 0;accent-color:#487aa9}.region-label small{display:block;margin-top:3px;font-size:11px;font-weight:400;color:#76879a;line-height:1.35}.region-mark{border-radius:3px;width:9px;height:9px;margin-top:3px;flex-shrink:0;background:var(--c)}.footer{color:#52677b;font-size:12px;line-height:1.55;margin-top:14px}.footer a{color:#2a6b9f}.footer details{margin-top:8px}.footer summary{cursor:pointer;font-weight:650}.type-key{display:flex;flex-wrap:wrap;gap:13px;margin:8px 0;font-size:12px;color:#687a8a}.type-key span{display:flex;align-items:center;gap:7px}.caption{font-size:12px;color:#6b7c8e;margin:7px 4px 3px}
+@media(max-width:970px){.layout{grid-template-columns:1fr}.sidebar{max-height:460px}.legend-scroll{max-height:265px}}
+@media(max-width:650px){.wrap{padding:12px}.intro h1{font-size:22px}#political-map{height:500px!important}.region-grid{grid-template-columns:1fr}}
+
+/* Directional key; the 3D SVG shows only small colored arrowheads. */
+.axis-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 5px 6px}
+.axis-key-item{border:1px solid #dbe4ec;border-radius:8px;background:#f7fafc;min-width:0;padding:7px 8px;display:flex;flex-direction:column;gap:4px;color:#526779;font-size:10.5px;line-height:1.35}
+.axis-key-item strong{font-size:11.5px;color:#344e64;display:flex;align-items:center;gap:6px}
+.axis-key-dot{display:inline-flex;align-items:center;justify-content:center;border-radius:5px;background:var(--axis);color:white;font-size:11px;font-weight:800;width:19px;height:19px}
+.axis-key-item b{color:var(--axis);font-size:12px}
+.axis-key-divider{font-size:12px;color:#6a7e8e;margin:0 2px}
+@media(max-width:720px){.axis-key{grid-template-columns:1fr}.axis-key-item{flex-direction:row;flex-wrap:wrap;gap:6px 12px}}
+
+/* Narrative presets: visible shortcuts; other controls are optional. */
+.story-bar{background:#fff;border:1px solid #dce6ee;border-radius:13px;padding:12px 14px;margin:12px 0 9px;box-shadow:0 2px 10px #16364e0b}
+.story-top{display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin-bottom:8px}
+.story-top strong{font-size:14px}.story-top span{font-size:11px;color:#718398}
+.story-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.story-choice{border:1px solid #d7e2ec;background:#f8fafc;border-radius:9px;text-align:left;padding:10px;display:flex;flex-direction:column;gap:3px;color:#31516e;min-width:0}
+.story-choice strong{font-size:12.5px}.story-choice span{font-size:11px;line-height:1.35;color:#61768b}
+.story-choice[aria-pressed=true]{border:2px solid #427eb1;background:#edf5fc;padding:9px}
+.story-choice:hover{background:#edf4fa}
+.story-narrative{font-size:12px;color:#526c81;line-height:1.45;padding:9px 10px 0}
+.explore-more{margin:0 0 12px;background:#f7fafc;border:1px solid #dce6ee;border-radius:10px;padding:9px 11px}
+.explore-more>summary{font-size:12px;color:#31516e;font-weight:650;cursor:pointer;list-style:revert}
+.explore-more .toolbar{margin:12px 0}.explore-more .group-bar{box-shadow:none;margin:10px 0}.explore-more .regions{box-shadow:none;margin:10px 0}
+.lens-section{padding:12px;margin-top:10px;background:#fff;border-radius:10px;border:1px solid #dce6ee}
+.lens-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lens-header label{font-weight:650;font-size:12px}
+.lens-header select{background:#fff;border:1px solid #bfcfdf;border-radius:8px;padding:7px 9px;color:#31516e;font:inherit;font-size:12px}
+.lens-help{font-size:11px;color:#6c8194;line-height:1.45;margin:7px 0 3px}
+.lens-key{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.lens-key button{font-size:11px;background:#f7fafc;border-radius:999px;padding:7px 9px;border:1px solid #cfd9e4;color:#48617a}
+.lens-key button.active{outline:2px solid #6695c3;outline-offset:1px;background:#e9f3fb}
+.lens-key .swatch{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--lens);margin-right:5px}
+.details .lens-note{margin-top:10px;border-top:1px solid #d4e3ed;padding-top:8px;font-size:12px}
+.details .lens-note strong{color:#274c69}
+.details .lens-note a{color:#2a6b9f}
+@media(max-width:720px){.story-options{grid-template-columns:1fr}.story-choice{padding:8px 10px}.story-choice[aria-pressed=true]{padding:7px 9px}}
+</style>
+<link rel="stylesheet" href="../assets/site.css"></head><body><nav class="site-nav" aria-label="Site"><a class="site-name" href="../index.html">Political philosophies</a><a href="../index.html">Home</a><a href="index.html" aria-current="page">Chart</a><a href="../develop/index.html">Develop your philosophy</a></nav><main class="wrap"><header class="intro"><h1>Political philosophies in three dimensions</h1><p>An exploratory map of economic governance, personal freedom, and checks on political authority. Start with a story, rotate the view, or inspect any philosophy. Positions are interpretive, not measured scores.</p></header>
+<section class="story-bar" aria-label="Choose a guided exploration">
+ <div class="story-top"><strong>Explore a story</strong><span>Or drag the chart and select any point</span></div>
+ <div class="story-options" id="story-options">
+  <button class="story-choice" data-story="shared" aria-pressed="true"><strong>Shared economic ground</strong><span>Markets and social responsibility across traditions</span></button>
+  <button class="story-choice" data-story="popular" aria-pressed="false"><strong>Popular mandate & national primacy</strong><span>Where two political ideas intersect—and differ</span></button>
+  <button class="story-choice" data-story="constitutional" aria-pressed="false"><strong>Constitutional traditions</strong><span>Different ideas about the distribution of power</span></button>
+ </div><div id="story-narrative" class="story-narrative">A common social-market approach bridges otherwise different political traditions. Choose a point to see what they share and where they differ.</div>
+</section>
+<details class="explore-more" id="explore-more"><summary>Explore controls — views, point groups, regions & lens</summary>
+<div class="toolbar" aria-label="Change chart view"><button data-view="perspective">3D perspective</button><button data-view="xy">Economics × culture</button><button data-view="xz">Economics × institutions</button><button data-view="yz">Culture × institutions</button><button id="compare-toggle" aria-pressed="false">Compare two points</button><button id="guide-toggle" aria-pressed="true">Projection guides: on</button><button id="label-toggle" aria-pressed="false">Show point labels</button></div>
+<div class="group-bar"><span class="eyebrow">Point groups</span><div id="group-buttons" class="group-buttons"></div></div>
+<section class="regions"><div class="region-title"><h2>Shared principles · regions</h2><span>Optional overlays · more than one can be shown</span></div><div class="region-grid" id="region-controls"></div></section>
+<div class="lens-section"><div class="lens-header"><label for="lens-select">Additional lens</label><select id="lens-select" aria-label="Choose additional lens"><option value="none">None</option><option value="centralization">Centralization · national vs local authority</option></select></div><p class="lens-help">Lenses add outlined markers without changing where points sit. Categories describe documented emphasis; not a numerical score.</p><div id="lens-key" class="lens-key" hidden></div></div>
+</details>
+<div class="layout"><section class="plot"><div id="political-map" style="width:100%;height:695px"></div><div class="axis-key" aria-label="Colored arrows on the rotating graph point toward more of each characteristic">
+  <div class="axis-key-item" style="--axis:#2575a9"><strong><span class="axis-key-dot">E</span> Economics</strong><span>More market autonomy</span></div>
+  <div class="axis-key-item" style="--axis:#b06534"><strong><span class="axis-key-dot">C</span> Culture</strong><span>More government direction</span></div>
+  <div class="axis-key-item" style="--axis:#7857a7"><strong><span class="axis-key-dot">I</span> Institutions</strong><span>More checks &amp; balances</span></div>
+</div><div class="caption">Drag to rotate · Scroll to zoom · Hover to identify · Click to inspect · Use Compare to select A and B</div></section>
+<aside class="sidebar"><div class="sidebar-head"><h2>Philosophies &amp; movements</h2><p>Group headings toggle visibility. Points are grouped by political leaning.</p><div class="type-key"><span><i class="glyph circle" style="--c:#7e9ba9"></i> Philosophy</span><span><i class="glyph diamond" style="--c:#7e9ba9"></i> Movement</span><span><i class="glyph square" style="--c:#7e9ba9"></i> Program</span><span><i class="glyph diamond" style="--c:#b49a51"></i> Historical</span></div></div><input type="search" id="search" class="search" placeholder="Find a philosophy or movement…" aria-label="Search points"/><div id="legend" class="legend-scroll"></div><div id="details" class="details"><div class="detail-head"><span class="eyebrow">Select a point</span><button id="clear" disabled>Clear</button></div><p>Select a philosophy to see its description and sources.</p></div></aside></div>
+
+<div class="footer"><strong>How to read this:</strong> Colors indicate broad political leanings; marker shapes distinguish philosophies, movements, policy programs, and historical references. Regions depict cross-cutting commitments shared by otherwise different traditions, not statistical boundaries. Founding-era constitutional ideals and historical practice are separately represented. National primacy is an optional shared-principle region, not a scored axis. The Centralization lens distinguishes geographic distribution of government authority from institutional checks. <details><summary>Research context and chart methodology</summary><p>This educational chart uses interpretive placements, not survey scores. Comparable approaches include the <a href="https://www.chesdata.eu/" target="_blank" rel="noopener">Chapel Hill Expert Survey</a>, <a href="https://www.v-dem.net/" target="_blank" rel="noopener">V-Dem</a>, <a href="https://www.pewresearch.org/politics/" target="_blank" rel="noopener">Pew Research Center political typology</a>, and the <a href="https://www.worldvaluessurvey.org/" target="_blank" rel="noopener">World Values Survey</a>. These sources provide useful frameworks but are not the source of the plotted coordinates. Movement and program descriptions reflect broad stated priorities rather than every member's views. Each point links to a source supporting its general description, not a measured three-dimensional coordinate. The third axis concerns constitutional oversight as a whole; stronger presidential management of agencies is only one contributing factor. Historical communist states are plotted by governing practice, while philosophical traditions are plotted by stated ideas, and the labels identify that distinction. This chart is an original conceptual visualization built using Plotly.js (MIT license).</p></details></div>
+</main><script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.3.1/plotly.min.js"></script>
+<script src="../data/philosophies.js"></script>
+<script>
+const {traces,sceneLayout,pointInfo,groupDefs,regionDefs}=window.SITE_DATA.chart;
+const gd=document.getElementById('political-map');
+const legend=document.getElementById('legend'),details=document.getElementById('details');
+const groupBar=document.getElementById('group-buttons'),regionBox=document.getElementById('region-controls');
+const groupState=new Map(groupDefs.map(g=>[g.name,true]));
+let pinA=null,pinB=null,hovered=null,compareMode=false,guidesOn=true,labels=false;
+let focusIndices=[],guideIndices=[],connectorIndex=-1,initialized=false;
+let selectedLens='none', lensFilter='all', activeStory='shared', storyBusy=false;
+const lensCategories=[
+ {id:'national',label:'National emphasis',color:'#287baf'},
+ {id:'local',label:'State/local emphasis',color:'#4b976f'},
+ {id:'shared',label:'Deliberately shared',color:'#b28b4e'},
+ {id:'mixed',label:'Mixed by issue',color:'#9a70b4'},
+ {id:'undefined',label:'Not defining',color:'#a8b1bb'}
+];
+const lensCat=id=>lensCategories.find(c=>c.id===id)||lensCategories[lensCategories.length-1];
+
+const same=(a,b)=>!!a&&!!b&&a.trace===b.trace&&a.index===b.index;
+const isVisible=p=>groupState.get(p.group)!==false;
+function relation(a,b,key,low,high){
+ const d=a[key]-b[key];
+ if(Math.abs(d)<8)return 'Similar general position on '+(key==='x'?'economic governance':key==='y'?'cultural autonomy':'institutional checks')+'.';
+ return key==='x'?(d>0?`${a.name} emphasizes market autonomy more than ${b.name}.`:`${a.name} emphasizes economic direction more than ${b.name}.`):
+ key==='y'?(d>0?`${a.name} is more accepting of government direction of cultural life.`:`${a.name} places more emphasis on personal and cultural autonomy.`):
+ (d>0?`${a.name} places more emphasis on institutional checks.`:`${a.name} is plotted with greater latitude for concentrated political authority.`);
+}
+function describe(){
+ const p=pinA&&isVisible(pinA)?pinA:null, q=compareMode&&pinB&&isVisible(pinB)?pinB:null;
+ const head=document.createElement('div');head.className='detail-head';
+ const eyebrow=document.createElement('span');eyebrow.className='eyebrow';eyebrow.textContent=p?(q?'Comparing two perspectives':p.kind+' · '+p.group):'Select a point';
+ const clear=document.createElement('button');clear.textContent='Clear selection';clear.disabled=!p;clear.onclick=()=>{pinA=null;pinB=null;hovered=null;refresh();};
+ head.append(eyebrow,clear);details.replaceChildren(head);
+ if(!p){const note=document.createElement('p');note.textContent='Click a name in the legend or a point on the graph to inspect it. The story buttons above offer three starting views.';details.append(note);return;}
+ const title=document.createElement('h3');title.textContent=q?`A · ${p.name}     |     B · ${q.name}`:p.name;details.append(title);
+ if(q){
+  const compare=document.createElement('div');compare.className='compare-results';
+  const label=document.createElement('strong');label.textContent='Differences across the axes';compare.append(label);
+  ['x','y','z'].forEach(k=>{const para=document.createElement('p');para.textContent=relation(p,q,k);compare.append(para);});
+  const caveat=document.createElement('p');caveat.textContent='Qualitative directions only — positions are interpretive, not measurements.';caveat.style.fontStyle='italic';compare.append(caveat);
+  details.append(compare);
+ }
+ const desc=document.createElement('p');desc.textContent=p.description;details.append(desc);
+ function addEvidence(item,tag){
+  const more=document.createElement('details');
+  const summary=document.createElement('summary');summary.textContent=tag+' · Why this placement & source';more.append(summary);
+  const explanation=document.createElement('p');explanation.textContent=item.rationale||item.description;more.append(explanation);
+  if(item.sourceUrl){const link=document.createElement('a');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Supporting source ↗';link.title=item.sourceTitle;link.style.cssText='color:#245f98;font-size:12px;font-weight:650';more.append(link);}
+  details.append(more);
+ }
+ 
+ function addLens(item,letter){
+  if(selectedLens!=='centralization')return;
+  const data=item.centralization,cat=lensCat(data.category);
+  const wrap=document.createElement('div');wrap.className='lens-note';
+  const title=document.createElement('strong');title.textContent=(letter?letter+' · ':'')+'Centralization lens: '+cat.label;wrap.append(title);
+  const explanation=document.createElement('p');explanation.textContent=data.note;wrap.append(explanation);
+  if(data.url){const a=document.createElement('a');a.href=data.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Lens-specific source ↗';wrap.append(a);}
+  details.append(wrap);
+ }
+addEvidence(p,q?'A':'Placement');
+ addLens(p,q?'A':'');
+ if(q){const qdesc=document.createElement('p');qdesc.textContent='B · '+q.description;details.append(qdesc);addEvidence(q,'B');addLens(q,'B');}
+}
+// Screen-space guides: selection never calls Plotly.restyle or Plotly.react.
+// Plotly's actual 3D camera matrices are used to project points into an SVG overlay.
+// Screen-only guides avoid rebuilding the WebGL scene on selection.
+const svgNS='http://www.w3.org/2000/svg';
+const chartSection=gd.closest('.plot');
+chartSection.style.position='relative';
+const guideSvg=document.createElementNS(svgNS,'svg');
+guideSvg.setAttribute('aria-hidden','true');
+guideSvg.style.cssText='position:absolute;left:0;top:0;pointer-events:none;z-index:5;overflow:hidden';
+chartSection.appendChild(guideSvg);
+let svgUpdateQueued=false,dragging=false;
+function matrixVec(matrix,vector){
+ const r=[0,0,0,0];
+ for(let n=0;n<4;n++)for(let j=0;j<4;j++)r[j]+=matrix[n*4+j]*vector[n];
+ return r;
+}
+function projectPoint(p){
+ // Plotly's perspective projection can approach infinity near the camera.
+ // Never hand an offscreen/unbounded coordinate to SVG: certain camera angles
+ // produced positions over 10,000px for the historical constitutional marker.
+ const scene=gd._fullLayout?.scene?._scene;
+ const c=scene?.glplot?.cameraParams, ds=scene?.dataScale;
+ const box=scene?.container;
+ if(!c || !ds || !box || !c.model || !c.view || !c.projection)return null;
+ const xa=gd._fullLayout.scene.xaxis,ya=gd._fullLayout.scene.yaxis,za=gd._fullLayout.scene.zaxis;
+ const raw=[xa.r2l(p.x)*ds[0],ya.r2l(p.y)*ds[1],za.r2l(p.z)*ds[2],1];
+ if(!raw.every(Number.isFinite))return null;
+ const result=matrixVec(c.projection,matrixVec(c.view,matrixVec(c.model,raw)));
+ if(!Number.isFinite(result[3]) || result[3]<=0.000001)return null;
+ const ndcX=result[0]/result[3],ndcY=result[1]/result[3];
+ // Restrict projections to the screen and a small margin: guides should
+ // disappear gracefully when their endpoint passes behind or outside view.
+ if(!Number.isFinite(ndcX)||!Number.isFinite(ndcY)||Math.abs(ndcX)>1.8||Math.abs(ndcY)>1.8)return null;
+ const cr=box.getBoundingClientRect(),pr=chartSection.getBoundingClientRect();
+ const x=cr.left-pr.left+(.5+.5*ndcX)*cr.width;
+ const y=cr.top-pr.top+(.5-.5*ndcY)*cr.height;
+ const bound=Math.max(chartSection.clientWidth,gd.clientHeight)*2;
+ return Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x)<bound&&Math.abs(y)<bound?{x,y}:null;
+}
+function makeSvgNode(kind,attrs){
+ const el=document.createElementNS(svgNS,kind);
+ for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));
+ guideSvg.appendChild(el);return el;
+}
+function guideLine(a,b,color,width,dash,opacity){
+ if(!a||!b)return;
+ makeSvgNode('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color,'stroke-width':width,'stroke-dasharray':dash||'none','stroke-opacity':opacity,'stroke-linecap':'round'});
+}
+function highlightPoint(p,tag){
+ if(!p)return null;
+ const s=projectPoint(p);if(!s)return null;
+ makeSvgNode('circle',{cx:s.x,cy:s.y,r:12,fill:'none',stroke:'#fff','stroke-width':4,'stroke-opacity':.94});
+ makeSvgNode('circle',{cx:s.x,cy:s.y,r:11,fill:'none',stroke:p.color,'stroke-width':3.3});
+ if(tag){
+  makeSvgNode('circle',{cx:s.x+16,cy:s.y-15,r:10.5,fill:'#fff',stroke:p.color,'stroke-width':1.5});
+  const t=makeSvgNode('text',{x:s.x+16,y:s.y-11,'text-anchor':'middle','font-size':11,'font-weight':700,fill:p.color});t.textContent=tag;
+ }
+ return s;
+}
+
+// Always-visible, camera-following axis-direction indicators.
+// This uses the same bounded screen projection as selection guides (v9),
+// and intentionally does not call Plotly.restyle/react when rotating.
+const directionAxes=[
+ {letter:'E',color:'#2575a9',point:v=>({x:v,y:0,z:0})},
+ {letter:'C',color:'#b06534',point:v=>({x:0,y:v,z:0})},
+ {letter:'I',color:'#7857a7',point:v=>({x:0,y:0,z:v})}
+];
+function axisDirectionArrow(a,b,color){
+ if(!a||!b)return;
+ const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy);
+ if(dist<24||dist>3000)return;
+ const ux=dx/dist,uy=dy/dist;
+ const tip={x:b.x-ux*4,y:b.y-uy*4};
+ // Keep the colored arrow close to the positive end of its axis.
+ makeSvgNode('line',{x1:a.x,y1:a.y,x2:tip.x,y2:tip.y,stroke:color,'stroke-width':2.5,'stroke-opacity':.78,'stroke-linecap':'round'});
+ const tailX=tip.x-ux*9,tailY=tip.y-uy*9;
+ const px=-uy*4.7,py=ux*4.7;
+ makeSvgNode('polygon',{points:`${tip.x},${tip.y} ${tailX+px},${tailY+py} ${tailX-px},${tailY-py}`,fill:color,'fill-opacity':.9});
+}
+function renderAxisDirections(){
+ // Compact arrows near the positive ends. The axis descriptions below the chart
+ // explain what increases in that direction; no floating text or +/- badges.
+ for(const ax of directionAxes){
+  axisDirectionArrow(projectPoint(ax.point(68)),projectPoint(ax.point(92)),ax.color);
+ }
+}
+
+function renderScreenGuides(){
+ if(!initialized)return;
+ const w=chartSection.clientWidth,h=gd.clientHeight;
+ guideSvg.style.width=w+'px';guideSvg.style.height=h+'px';
+ guideSvg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ guideSvg.replaceChildren();
+renderAxisDirections();
+ if(selectedLens==='centralization'){
+  for(const p of pointInfo){
+   if(!isVisible(p))continue;
+   const pos=projectPoint(p);if(!pos)continue;
+   const cat=lensCat(p.centralization.category);
+   if(cat.id==='undefined' && lensFilter!=='undefined')continue; // keep unspecified positions unobtrusive
+   const chosen=lensFilter==='all'||lensFilter===cat.id;
+   const r=chosen?12.5:10.5;
+   makeSvgNode('circle',{cx:pos.x,cy:pos.y,r,fill:'none',stroke:cat.color,'stroke-width':chosen?3:1.3,'stroke-opacity':chosen?.92:.20,'stroke-dasharray':cat.id==='mixed'?'3 3':'none'});
+  }
+ }
+ const a=pinA&&isVisible(pinA)?pinA:null;
+ const b=compareMode&&pinB&&isVisible(pinB)?pinB:null;
+ const hpoint=hovered&&isVisible(hovered)&&!same(hovered,a)&&!same(hovered,b)?hovered:null;
+ const posA=a?projectPoint(a):null,posB=b?projectPoint(b):null;
+ for(const point of [a,b]){
+  if(!point||!guidesOn)continue;
+  const start=projectPoint(point);if(!start)continue;
+  for(const foot of [{x:point.x,y:0,z:0},{x:0,y:point.y,z:0},{x:0,y:0,z:point.z}]){
+   guideLine(start,projectPoint(foot),point.color,1.6,'4 4',.68);
+  }
+ }
+ if(posA&&posB)guideLine(posA,posB,'#526579',2.8,'7 4',.85);
+ if(hpoint)highlightPoint(hpoint,null);
+ if(a)highlightPoint(a,compareMode?'A':null);
+ if(b)highlightPoint(b,'B');
+}
+let lastOverlayTime=0;
+function scheduleOverlays(){
+ if(svgUpdateQueued||!initialized)return;
+ svgUpdateQueued=true;
+ requestAnimationFrame(now=>{
+  svgUpdateQueued=false;
+  // Limit projection work during continuous rotation, but always update on release.
+  if(dragging && now-lastOverlayTime<45)return;
+  lastOverlayTime=now;
+  try{renderScreenGuides()}catch(e){console.warn('Guide overlay not available',e);guideSvg.replaceChildren();}
+ });
+}
+function refresh(){
+ for(const btn of legend.querySelectorAll('.legend-item')){
+  const p=pointInfo[Number(btn.dataset.idx)];
+  btn.classList.toggle('hovered',same(p,hovered));btn.classList.toggle('pinned',same(p,pinA));
+  btn.classList.toggle('secondary',same(p,pinB));btn.classList.toggle('off',!isVisible(p));
+  btn.setAttribute('aria-pressed',String(same(p,pinA)||same(p,pinB)));
+  const indicator=same(p,pinA)?(compareMode?'A':'●'):same(p,pinB)?'B':'';
+  const indicatorEl=btn.querySelector('.item-end');
+  if(indicatorEl.textContent!==indicator)indicatorEl.textContent=indicator;
+ }
+ describe();scheduleOverlays();
+}
+function hoverOnly(p){
+ // Hover is visual feedback only; don't reconstruct the details panel or
+ // change its size underneath a pointer over a scrollable legend.
+ if(same(p,hovered)||(!p&&!hovered))return;
+ hovered=p;
+ for(const btn of legend.querySelectorAll('.legend-item')){
+  const item=pointInfo[Number(btn.dataset.idx)];
+  btn.classList.toggle('hovered',same(item,hovered));
+ }
+ scheduleOverlays();
+}
+function togglePin(p){
+ if(!isVisible(p))return;
+ if(!compareMode){pinA=same(pinA,p)?null:p;pinB=null;}
+ else if(same(pinA,p)){pinA=pinB;pinB=null;}
+ else if(same(pinB,p)){pinB=null;}
+ else if(!pinA){pinA=p;pinB=null;}
+ else {pinB=p;}
+ refresh();
+}
+function setGroup(name,on){
+ const g=groupDefs.find(g=>g.name===name);if(!g)return;
+ groupState.set(name,on);Plotly.restyle(gd,{visible:on},[g.index]).catch(console.error);
+ groupBar.querySelectorAll('button').forEach(b=>{if(b.dataset.group===name){b.classList.toggle('off',!on);b.setAttribute('aria-pressed',String(on));}});
+ legend.querySelectorAll('.group-head').forEach(b=>{if(b.dataset.group===name){b.classList.toggle('off',!on);b.setAttribute('aria-pressed',String(on));b.querySelector('small').textContent=on?'● On':'○ Off';}});
+ if(pinA&&pinA.group===name&&!on){pinA=pinB&&pinB.group!==name?pinB:null;pinB=null;}
+ if(pinB&&pinB.group===name&&!on)pinB=null;
+ if(hovered&&hovered.group===name&&!on)hovered=null;
+ refresh();
+}
+function buildControls(){
+ for(const g of groupDefs){
+  const chip=document.createElement('button');chip.className='group-chip';chip.dataset.group=g.name;chip.setAttribute('aria-pressed','true');
+  const dot=document.createElement('i');dot.className='dot';dot.style.setProperty('--c',g.color);
+  chip.append(dot,document.createTextNode(g.name));chip.onclick=()=>setGroup(g.name,!groupState.get(g.name));groupBar.append(chip);
+  const groupBtn=document.createElement('button');groupBtn.className='group-head';groupBtn.dataset.group=g.name;groupBtn.setAttribute('aria-pressed','true');
+  const name=document.createElement('span');name.textContent=g.name;const status=document.createElement('small');status.textContent='● On';groupBtn.append(name,status);
+  groupBtn.onclick=()=>setGroup(g.name,!groupState.get(g.name));legend.append(groupBtn);
+  pointInfo.forEach((pt,idx)=>{if(pt.group!==g.name)return;
+   const btn=document.createElement('button');btn.className='legend-item';btn.dataset.idx=String(idx);btn.setAttribute('aria-pressed','false');
+   const glyph=document.createElement('i');glyph.className='glyph '+(pt.kind==='movement'||pt.kind==='historical'?'diamond':pt.kind==='program'?'square':'circle');glyph.style.setProperty('--c',pt.color);
+   const title=document.createElement('span');title.textContent=pt.name;const pin=document.createElement('span');pin.className='item-end';pin.textContent='';
+   btn.append(glyph,title,pin);
+   btn.addEventListener('mouseenter',()=>hoverOnly(pt));btn.addEventListener('mouseleave',()=>{if(same(hovered,pt))hoverOnly(null);});
+   btn.addEventListener('focus',()=>hoverOnly(pt));btn.addEventListener('blur',()=>{if(same(hovered,pt))hoverOnly(null);});
+   btn.addEventListener('click',()=>togglePin(pt));legend.append(btn);
+  });
+ }
+ for(const region of regionDefs){
+  const label=document.createElement('label');label.className='region-label';label.title=region.description;
+  const check=document.createElement('input');check.type='checkbox';check.dataset.region=region.title;check.checked=false;
+  const mark=document.createElement('i');mark.className='region-mark';mark.style.setProperty('--c',region.color);
+  const txt=document.createElement('span');const strong=document.createElement('strong');strong.textContent=region.title;
+  const small=document.createElement('small');small.textContent=region.description;txt.append(strong,small);label.append(check,mark,txt);regionBox.append(label);
+  check.addEventListener('change',()=>Plotly.restyle(gd,{visible:check.checked},region.indices).catch(console.error));
+ }
+}
+function buildLensControls(){
+ const key=document.getElementById('lens-key');
+ const categories=[{id:'all',label:'All documented',color:'#6b829a'},...lensCategories];
+ for(const category of categories){
+  const b=document.createElement('button');b.type='button';b.dataset.lensFilter=category.id;
+  const swatch=document.createElement('i');swatch.className='swatch';swatch.style.setProperty('--lens',category.color);
+  b.append(swatch,document.createTextNode(category.label));b.onclick=()=>{
+   lensFilter=category.id;
+   key.querySelectorAll('button').forEach(btn=>btn.classList.toggle('active',btn.dataset.lensFilter===lensFilter));
+   scheduleOverlays();
+  };
+  key.append(b);
+ }
+ key.querySelector('[data-lens-filter="all"]').classList.add('active');
+ document.getElementById('lens-select').addEventListener('change',e=>{
+  selectedLens=e.target.value;
+  key.hidden=selectedLens==='none';
+  describe();scheduleOverlays();
+ });
+}
+function setLens(value){
+ selectedLens=value;
+ document.getElementById('lens-select').value=value;
+ document.getElementById('lens-key').hidden=value==='none';
+ lensFilter='all';
+ document.querySelectorAll('[data-lens-filter]').forEach(b=>b.classList.toggle('active',b.dataset.lensFilter==='all'));
+}
+function syncAllGroupControls(){
+ for(const g of groupDefs){
+  const on=groupState.get(g.name)!==false;
+  for(const b of document.querySelectorAll('[data-group]'))if(b.dataset.group===g.name){
+   b.classList.toggle('off',!on);b.setAttribute('aria-pressed',String(on));
+   const small=b.querySelector('small');if(small)small.textContent=on?'● On':'○ Off';
+  }
+ }
+}
+const stories={
+ shared:{
+  title:'Shared economic ground',narrative:'See how different political traditions combine competitive markets with social protection. Select a point to explore their differing commitments.',
+  regions:['Social-market philosophy'],camera:{x:1.6,y:-2.35,z:1.18},lens:'none',a:null,b:null
+ },
+ popular:{
+  title:'Popular mandate & national primacy',narrative:'Majoritarianism and national primacy overlap, but they are different ideas. Compare Jacksonian Democracy with today’s populist movements; an overlap of regions does not mean equivalence.',
+  regions:['Majoritarianism','National primacy'],camera:{x:1.85,y:-2.0,z:1.4},lens:'none',a:'Jacksonian Democracy',b:null
+ },
+ constitutional:{
+  title:'Constitutional traditions',narrative:'Hamiltonian and Jeffersonian approaches both arose in the founding era but differed over federal economic and governing authority. Compare their placements, then inspect constitutional design and Jacksonian Democracy.',
+  regions:[],camera:{x:1.35,y:-2.45,z:1.6},lens:'centralization',a:'Hamiltonian Federalism',b:'Jeffersonian republicanism'
+ }
+};
+async function applyStory(name,initial=false){
+ if(storyBusy)return;
+ const story=stories[name];if(!story)return;
+ storyBusy=true;
+ document.querySelectorAll('[data-story]').forEach(b=>b.disabled=true);
+ try{
+  activeStory=name;
+  const gidx=[],gvis=[];
+  for(const g of groupDefs){
+   groupState.set(g.name,true);
+   if(gd.data[g.index].visible===false){gidx.push(g.index);gvis.push(true);}
+  }
+  syncAllGroupControls();
+  if(gidx.length)await Plotly.restyle(gd,{visible:gvis},gidx);
+  const idx=[],vis=[];
+  for(const reg of regionDefs){
+   const enabled=story.regions.includes(reg.title);
+   const el=document.querySelector('[data-region="'+reg.title+'"]');if(el)el.checked=enabled;
+   for(const i of reg.indices){
+    if(Boolean(gd.data[i].visible)!==enabled){idx.push(i);vis.push(enabled);}
+   }
+  }
+  if(idx.length)await Plotly.restyle(gd,{visible:vis},idx);
+  setLens(story.lens);
+  pinA=story.a?pointInfo.find(p=>p.name===story.a):null;
+  pinB=story.b?pointInfo.find(p=>p.name===story.b):null;
+  hovered=null;compareMode=!!pinB;guidesOn=true;
+  document.getElementById('compare-toggle').setAttribute('aria-pressed',String(compareMode));
+  document.getElementById('compare-toggle').textContent=compareMode?'Comparison: on · select A & B':'Compare two points';
+  document.getElementById('guide-toggle').setAttribute('aria-pressed','true');
+  document.getElementById('guide-toggle').textContent='Projection guides: on';
+  document.getElementById('story-narrative').textContent=story.narrative;
+  document.querySelectorAll('[data-story]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.story===name)));
+  refresh();
+  if(!initial)await Plotly.relayout(gd,{'scene.camera.eye':story.camera});
+  scheduleOverlays();
+ }catch(e){console.error('Could not apply story',e);}finally{
+  storyBusy=false;document.querySelectorAll('[data-story]').forEach(b=>b.disabled=false);
+ }
+}
+function buildStories(){
+ document.querySelectorAll('[data-story]').forEach(b=>b.addEventListener('click',()=>applyStory(b.dataset.story)));
+}
+function searchLegend(){
+ const q=document.getElementById('search').value.trim().toLowerCase();let lastGroup=null,has=false;
+ for(const child of legend.children){
+  if(child.classList.contains('group-head')){if(lastGroup)lastGroup.hidden=!has;lastGroup=child;has=false;continue;}
+  const p=pointInfo[Number(child.dataset.idx)];const match=p.name.toLowerCase().includes(q)||p.group.toLowerCase().includes(q)||p.kind.includes(q);
+  child.hidden=!match;if(match)has=true;
+ }
+ if(lastGroup)lastGroup.hidden=!has;
+}
+document.getElementById('search').addEventListener('input',searchLegend);
+const views={perspective:{x:1.75,y:-2.05,z:1.55},xy:{x:.01,y:.01,z:2.75},xz:{x:.01,y:-2.75,z:.01},yz:{x:2.75,y:.01,z:.01}};
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>Plotly.relayout(gd,{'scene.camera.eye':views[button.dataset.view]}));
+document.getElementById('compare-toggle').onclick=function(){compareMode=!compareMode;this.setAttribute('aria-pressed',String(compareMode));this.textContent=compareMode?'Comparison: on · select A & B':'Compare two points';if(!compareMode)pinB=null;refresh();};
+document.getElementById('guide-toggle').onclick=function(){guidesOn=!guidesOn;this.setAttribute('aria-pressed',String(guidesOn));this.textContent=guidesOn?'Projection guides: on':'Projection guides: off';refresh();};
+document.getElementById('label-toggle').onclick=function(){labels=!labels;this.setAttribute('aria-pressed',String(labels));this.textContent=labels?'Hide point labels':'Show point labels';
+ groupDefs.forEach(g=>{const tr=gd.data[g.index];Plotly.restyle(gd,{mode:labels?'markers+text':'markers',text:[labels?tr.customdata.map(c=>c[0]):[]]},[g.index]);});
+};
+Plotly.newPlot(gd,traces,sceneLayout,{responsive:true,displaylogo:false,scrollZoom:true}).then(()=>{
+ buildControls();buildLensControls();buildStories();initialized=true;refresh();applyStory('shared',true);
+ gd.on('plotly_click',e=>{const d=e.points&&e.points[0];if(d&&d.curveNumber<4){const p=pointInfo.find(p=>p.trace===d.curveNumber&&p.index===d.pointNumber);if(p)togglePin(p);}});
+ // The SVG always follows Plotly's camera, but never asks Plotly to redraw.
+ gd.on('plotly_relayout',scheduleOverlays);
+ gd.on('plotly_afterplot',scheduleOverlays);
+ gd.addEventListener('pointerdown',()=>{dragging=true});
+ window.addEventListener('pointerup',()=>{dragging=false;scheduleOverlays();});
+ gd.addEventListener('pointermove',()=>{if(dragging)scheduleOverlays();},{passive:true});
+ gd.addEventListener('wheel',scheduleOverlays,{passive:true});
+ window.addEventListener('resize',scheduleOverlays);
+ new ResizeObserver(scheduleOverlays).observe(gd);
+}).catch(e=>{console.error(e);document.getElementById('details').textContent='Could not load the 3D graph.'});
+</script></body></html>
