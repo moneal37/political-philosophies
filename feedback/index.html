@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback</title>
+<meta name="description" content="Say what worked, what didn't, and what was confusing on this site.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="site">
+<nav class="site-nav" aria-label="Site"><a class="site-name" href="../index.html">Political philosophies</a><a href="../index.html">Home</a><a href="../chart/index.html">Chart</a><a href="../figures/index.html">Figures</a><a href="../develop/index.html">Develop your philosophy</a><a href="index.html" aria-current="page">Feedback</a></nav>
+<main class="page">
+<h1>Feedback</h1>
+<p class="lead">What worked, what didn't, and what was confusing. Everything you say helps decide what changes next, and short answers are fine.</p>
+
+<div data-feedback-ready>
+  <div class="actions"><a class="btn" data-feedback-form href="#">Open the feedback form</a></div>
+  <p class="muted">The form opens in a new tab. You don't need an account, and your name and email are optional.</p>
+</div>
+<p class="muted" data-feedback-pending hidden>The feedback form is being set up. Please check back soon.</p>
+
+<h2>If you used the Develop interviewer</h2>
+<p>Your AI can help describe how the conversation went, so you don't have to remember the details. This is optional.</p>
+<ol>
+  <li>Copy this short request and paste it into the <strong>same chat</strong>, after you've finished.
+    <div class="actions">
+      <button class="btn" type="button" data-copy="feedbackPrompt" data-status="feedback-status" data-done="Copied. Now paste it into the same chat as your conversation.">Copy the request</button>
+      <a href="#" data-download="feedbackPrompt" data-filename="feedback-request.txt">Download as a text file</a>
+    </div>
+    <p id="feedback-status" class="copy-status" role="status" aria-live="polite"></p>
+  </li>
+  <li>Your AI writes a short note about the conversation: how long it ran, which topics came up, and where things went smoothly or not. It's asked not to repeat your political views.</li>
+  <li>Read the note, change or remove anything you like, and paste it into the form.</li>
+</ol>
+
+<details class="box">
+  <summary>Read the request before copying it</summary>
+  <pre class="prompt-text" data-show="feedbackPrompt"></pre>
+</details>
+
+<h2>Privacy</h2>
+<p>The form is a Google Form, and only the person who runs this site sees the answers. Nothing is published. Please don't paste your whole conversation or anything personal you'd rather not share: what helps most is how it went for you.</p>
+</main>
+<footer class="site-footer">A work in progress. Tools are being added, and the research behind them is corrected as it continues.</footer>
+<script src="../data/feedback-prompt.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
