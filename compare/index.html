@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare</title>
+<meta name="description" content="Set out your own positions, topic by topic, and see which historical figures and traditions stand closest.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="site">
+<nav class="site-nav" aria-label="Site"><a class="site-name" href="../index.html">Political philosophies</a><a href="../index.html">Home</a><a href="../chart/index.html">Chart</a><a href="../figures/index.html">Figures</a><a href="index.html" aria-current="page">Compare</a><a href="../develop/index.html">Philosophy Interviewer</a><a href="../feedback/index.html">Feedback</a></nav>
+<main class="page">
+<h1>Compare</h1>
+<p class="lead">Set out where you stand, topic by topic, and see which leaders, thinkers and traditions held the closest positions. These are the same topics and positions used on the <a href="../figures/index.html">Figures</a> page.</p>
+
+<div id="intro">
+<div class="box about-topics">
+  <h2>About the topics</h2>
+  <ul>
+    <li><strong>What they cover.</strong> Questions on which political traditions have actually divided, across history and across countries: how far those in power are bound by limits, markets and wealth, personal freedom and equal rights, religion, immigration and national identity, crime, family and abortion, foreign affairs and trade, and more.</li>
+    <li><strong>The positions.</strong> Each topic has positions labeled (a) to (e), running from one end of the question to the other. Every one is held by some real tradition or figure, and each is worded the way its own supporters would put it. The letters only mark the order along the topic; none is ranked as better.</li>
+    <li><strong>If none fits.</strong> Choose the closest, mark others you could live with, or skip the topic. These positions are a shared yardstick for comparing with figures, not a summary of your whole philosophy.</li>
+    <li><strong>How the figures were placed.</strong> Each figure's documented record was matched to the closest position on each topic, with sources and a confidence level. Where the record is silent, the figure isn't compared on that topic. See them on the <a href="../figures/index.html">Figures</a> page.</li>
+  </ul>
+</div>
+
+<div class="box routes">
+  <h2>Two ways to fill this in</h2>
+  <h3>From your statement (recommended)</h3>
+  <p>If you've written a statement with the <a href="../develop/index.html">Philosophy Interviewer</a>, your AI can fill in the topics it covers, quoting the words each answer rests on. You then check each one and correct anything it got wrong.</p>
+  <ol class="steps">
+    <li>Copy this request.
+      <div class="actions">
+        <button class="btn" type="button" data-copy="comparePrompt" data-status="prompt-status" data-done="Copied. Now paste it into your AI chat.">Copy the request</button>
+        <a href="#" data-download="comparePrompt" data-filename="compare-request.txt">Download as a text file</a>
+      </div>
+      <p id="prompt-status" class="copy-status" role="status" aria-live="polite"></p>
+    </li>
+    <li>Paste it into the chat where you wrote your statement. Or start a new chat, paste the request, and then send your statement as the next message.</li>
+    <li>Copy your AI's whole reply and paste it here.
+      <textarea id="reply-text" rows="5" placeholder="COMPARE ANSWERS&#10;T1: …&#10;…&#10;END" aria-label="Your AI's reply"></textarea>
+      <div class="actions"><button class="btn" type="button" id="reply-import">Fill in my answers</button></div>
+      <p id="reply-status" class="copy-status" role="status" aria-live="polite"></p>
+    </li>
+  </ol>
+  <h3>Pick directly</h3>
+  <p>Below, for each topic, choose the position closest to your view, and mark any others you could also accept. You can do this as well, to fill in topics your statement doesn't cover.</p>
+  <p class="muted">Skip any topic you have no view on. A skipped topic is left out of the comparison; it isn't treated as a middle answer.</p>
+  <p class="muted">Your answers are saved only in this browser. Nothing is sent anywhere.</p>
+</div>
+</div>
+
+<div id="app" aria-live="polite"><p class="muted">Loading the topics…</p></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<footer class="site-footer">A work in progress. Tools are being added, and the research behind them is corrected as it continues. <a href="../feedback/index.html">Send feedback</a>.</footer>
+<script src="../data/instrument.js"></script>
+<script src="../data/figures.js"></script>
+<script src="../data/compare-prompt.js"></script>
+<script src="compare.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
