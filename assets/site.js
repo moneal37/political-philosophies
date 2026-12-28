@@ -6,7 +6,7 @@
 // <a data-feedback-form> links to the feedback form. While FEEDBACK_FORM_URL is empty, [data-feedback-ready] hides and [data-feedback-pending] shows.
 (function () {
   // The Google Form's share link (Send → link icon). Set it here once; every feedback link on the site uses it.
-  const FEEDBACK_FORM_URL = "";
+  const FEEDBACK_FORM_URL = "https://forms.gle/hR9dPxHqMBC2PVkM8";
   const data = () => window.SITE_DATA || {};
 
   document.querySelectorAll("[data-feedback-form]").forEach((el) => {
