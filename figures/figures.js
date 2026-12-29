@@ -106,7 +106,7 @@
   // ---------- list ----------
   function renderList() {
     setTabs("list");
-    document.title = "Figures";
+    document.title = "On the Record";
     app.innerHTML = filterBar("Search by name or role") + '<div class="fig-grid" id="fig-grid"></div>';
     const grid = document.getElementById("fig-grid");
     const refresh = () => {
@@ -142,7 +142,7 @@
     const f = bySlug[slug];
     if (!f) { app.innerHTML = '<p>That figure wasn\'t found. <a href="#">See all figures</a>.</p>'; return; }
     setTabs("");
-    document.title = `${f.name} · Figures`;
+    document.title = `${f.name} · On the Record`;
     const srcIds = new Set(f.sources.map((s) => s.id));
     const sections = Object.fromEntries(f.sections.map((s) => [s.id, s]));
     const conduct = f.sections.filter((s) => s.conduct);
@@ -192,7 +192,7 @@
   function renderTopic(tid) {
     const t = topicById[tid] || topics[0];
     setTabs("topic");
-    document.title = `${t.title} · Figures`;
+    document.title = `${t.title} · On the Record`;
     const opt = (x) => `<option value="${x.id}"${x.id === t.id ? " selected" : ""}>${esc(x.title)}</option>`;
     app.innerHTML = `<div class="topic-pick"><label for="topic-select" class="sr">Topic</label>
         <select id="topic-select">${topics.map(opt).join("")}</select></div>

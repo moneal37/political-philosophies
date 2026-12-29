@@ -1,11 +1,11 @@
-# political-philosophies
+# A Matter of Principle
 Neutral tools for working out what you think about politics, and why. A work in progress.
 
 - `index.html`: home page.
-- `chart/`: an interactive 3D exploration of political philosophies through economic policy, personal liberty, and constitutional checks and balances.
-- `figures/`: what historical figures and political traditions documentably held, topic by topic, with sources; a by-topic view shows who holds each position.
-- `compare/`: compares a visitor's positions on the topics with the figures', filled in from their statement (via a request they paste into their own chat) or picked directly; answers are saved only in the visitor's browser.
-- `develop/`: the Philosophy Interviewer, which you run in your own AI chat to put your political views into words.
+- `chart/`: The Lay of the Land, an interactive 3D exploration of political philosophies through economic policy, personal liberty, and constitutional checks and balances.
+- `figures/`: On the Record, what historical figures and political traditions documentably held, topic by topic, with sources; a by-topic view shows who holds each position.
+- `compare/`: Strange Bedfellows, which compares a visitor's positions on the topics with the figures', filled in from their statement (via a request they paste into their own chat) or picked directly; answers are saved only in the visitor's browser.
+- `develop/`: The Floor Is Yours, the Philosophy Interviewer, which you run in your own AI chat to put your political views into words.
 - `feedback/`: a link to the feedback form, and an optional request a person pastes into their chat so the AI describes how the conversation went.
 - `assets/`: shared styles and scripts.
 - `data/`: data for the pages, as plain scripts (`window.SITE_DATA`) so the pages also work when opened from disk.
