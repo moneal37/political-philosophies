@@ -164,3 +164,10 @@ fieldset.q legend{font-size:18px;font-weight:700;padding:0 4px;margin-left:-4px}
 .tool .cta,.kicker{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#5b6f80;margin:0;font-weight:650}
 .tool .cta + h3{margin:0 0 2px;font-size:22px}
 .kicker + h1{margin-top:2px}
+
+/* Nav items and their tooltips (the menu itself is built by assets/nav.js) */
+.site-nav .nav-item{position:relative;display:inline-flex}
+.nav-tip{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:50;background:#1c3449;color:#fff;font-size:13px;font-weight:500;line-height:1.35;padding:6px 10px;border-radius:6px;white-space:nowrap;box-shadow:0 4px 14px rgba(28,52,73,.18);opacity:0;visibility:hidden;transition:opacity .12s;pointer-events:none}
+.nav-item:hover .nav-tip,.nav-item:focus-within .nav-tip{opacity:1;visibility:visible}
+.site-nav .nav-item:nth-last-child(2) .nav-tip{left:auto;right:0;transform:none}
+@media(max-width:650px){.nav-tip{white-space:normal;width:max-content;max-width:220px}}
