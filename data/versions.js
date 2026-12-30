@@ -1,0 +1,2 @@
+window.SITE_DATA = window.SITE_DATA || {};
+window.SITE_DATA.versions = [{"component":"Topics","version":"2.0","date":"2026-12-23"},{"component":"Figure library","version":"1.2","date":"2026-12-26"},{"component":"Interviewer","version":"2.5.3","date":"2026-12-29"},{"component":"Compare prompt","version":"1.0","date":"2026-12-27"},{"component":"Feedback prompt","version":"1.0","date":"2026-12-26"},{"component":"Chart","version":"2.0","date":"2026-11-26"},{"component":"Site","version":"1.0","date":"2026-12-28"}];

@@ -19,6 +19,13 @@ body.site{margin:0;background:#f7f9fc;color:#1c3449;font:16px/1.6 system-ui,-app
 .page ul,.page ol{padding-left:22px}
 .page li{margin:8px 0}
 .muted{color:#54697d;font-size:14px}
+.prose h2{margin-top:44px}
+.prose h3{margin:26px 0 8px}
+.prose p{line-height:1.6}
+.signature{margin-top:20px;font-style:italic}
+.versions{border-collapse:collapse;font-size:15px;margin:8px 0 4px}
+.versions th,.versions td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #eef2f6;color:#2f4a60}
+.versions th{font-size:13px;color:#54697d;font-weight:650}
 
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
 .tool{background:#fff;border:1px solid #dce6ee;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}

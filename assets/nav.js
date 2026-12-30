@@ -13,6 +13,7 @@
     { id: "compare", href: "compare/index.html", name: "Strange Bedfellows", tip: "Compare your views" },
     { id: "figures", href: "figures/index.html", name: "On the Record", tip: "See where history's leaders and thinkers stood" },
     { id: "chart", href: "chart/index.html", name: "The Lay of the Land", tip: "Explore the political map" },
+    { id: "about", href: "about/index.html", name: "About" },
     { id: "feedback", href: "feedback/index.html", name: "Feedback" },
   ];
 

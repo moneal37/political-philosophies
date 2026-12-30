@@ -177,7 +177,8 @@
       <p><a class="back" href="${esc(back)}">← ${esc(backLabel)}</a></p>
       <h2 class="fig-title">${esc(f.name)}</h2>
       <p class="fig-meta">${esc(f.type)}${f.eras[0] !== "Tradition" ? " · " + esc(f.eras.join(", ")) : ""}</p>
-      ${f.recordThrough ? `<p class="fig-meta">Record through ${esc(longDate(f.recordThrough))}. This person is living, so later events are not covered.</p>` : ""}
+      ${f.recordThrough ? `<p class="fig-meta">Record through ${esc(longDate(f.recordThrough))}. ${f.type === "Philosophy" ? "This tradition is still active, so later developments are not covered." : "This person is living, so later events are not covered."}</p>` : ""}
+      ${f.placedAgainst || f.researchedThrough ? `<p class="fig-meta">${[f.placedAgainst ? `Placed against Topics ${esc(f.placedAgainst)}` : "", f.researchedThrough && !f.recordThrough ? `sources captured through ${esc(longDate(f.researchedThrough))}` : ""].filter(Boolean).join(" · ").replace(/^s/, "S")}</p>` : ""}
       <p class="fig-roles-full">${esc(f.roles)}</p>
       <details class="toc"><summary>Jump to a topic</summary><ul>${topics.map((t) => `<li><a href="#topic-${t.id}" data-jump="topic-${t.id}">${esc(t.title)}</a></li>`).join("")}${conduct.length ? '<li><a href="#conduct" data-jump="conduct">Conduct</a></li>' : ""}<li><a href="#sources" data-jump="sources">Sources</a></li></ul></details>
       <h2>Documented positions</h2>
