@@ -67,6 +67,9 @@ a.btn,.page a.btn{display:inline-block;color:#fff;text-decoration:none}
 .filters .f-search input{width:100%}
 .f-count{font-size:14px;color:#54697d}
 .fig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.page h2.fig-group{margin:28px 0 10px}
+.page h2.fig-group:first-child{margin-top:8px}
+.fig-group-n{font-size:14px;font-weight:400;color:#54697d;margin-left:4px}
 .page a.fig-card{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #dce6ee;border-radius:10px;padding:12px 14px;text-decoration:none;color:#1c3449}
 .page a.fig-card:hover{border-color:#9db8d2;box-shadow:0 1px 4px rgba(28,52,73,.08)}
 .fig-name{font-weight:700}

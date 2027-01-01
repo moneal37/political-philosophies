@@ -11,7 +11,8 @@
     return;
   }
 
-  const figures = D.figures.slice().sort((a, b) => a.name.localeCompare(b.name));
+  // People by surname, traditions by name (sortName comes from the export).
+  const figures = D.figures.slice().sort((a, b) => (a.sortName || a.name).localeCompare(b.sortName || b.name));
   const bySlug = Object.fromEntries(figures.map((f) => [f.slug, f]));
   const topics = D.instrument.topics;
   const topicById = Object.fromEntries(topics.map((t) => [t.id, t]));
@@ -107,17 +108,24 @@
   function renderList() {
     setTabs("list");
     document.title = "On the Record";
-    app.innerHTML = filterBar("Search by name or role") + '<div class="fig-grid" id="fig-grid"></div>';
-    const grid = document.getElementById("fig-grid");
-    const refresh = () => {
-      const shown = figures.filter(matches);
-      document.getElementById("f-count").textContent = `${shown.length} of ${figures.length} shown`;
-      grid.innerHTML = shown.length ? shown.map((f) => `
+    app.innerHTML = filterBar("Search by name or role") + '<div id="fig-lists"></div>';
+    const lists = document.getElementById("fig-lists");
+    const card = (f) => `
         <a class="fig-card" href="#f=${esc(f.slug)}">
           <span class="fig-name">${esc(f.name)}</span>
           <span class="fig-meta">${esc(f.type)}${f.eras[0] !== "Tradition" ? " · " + esc(f.eras.join(", ")) : ""}</span>
           <span class="fig-roles">${esc(shortRoles(f.roles, 150))}</span>
-        </a>`).join("") : '<p class="muted">No figures match. Try clearing the search or a filter.</p>';
+        </a>`;
+    // People and traditions are listed separately; a section with nothing shown is left out.
+    const section = (title, list) => list.length
+      ? `<h2 class="fig-group">${esc(title)} <span class="fig-group-n">${list.length}</span></h2><div class="fig-grid">${list.map(card).join("")}</div>` : "";
+    const refresh = () => {
+      const shown = figures.filter(matches);
+      document.getElementById("f-count").textContent = `${shown.length} of ${figures.length} shown`;
+      lists.innerHTML = shown.length
+        ? section("People", shown.filter((f) => f.type !== "Philosophy")) +
+          section(TYPE_LABEL.Philosophy, shown.filter((f) => f.type === "Philosophy"))
+        : '<p class="muted">No figures match. Try clearing the search or a filter.</p>';
     };
     wireFilters(refresh);
     refresh();
